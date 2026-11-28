@@ -130,8 +130,14 @@ document.getElementById("backBtn").addEventListener("click", () => {
   if (currentStep > 1) {
     goToStep(currentStep - 1);
   } else {
-    // No fluxo real isso voltaria para a tela anterior do app
-    console.log("Voltar para a tela de detalhes do salão");
+    window.location.href = "../TelaPrincipal/home.html";
+  }
+});
+
+// IR PARA PAGAMENTO
+toPaymentBtn.addEventListener("click", () => {
+  if (state.date && state.time) {
+    window.location.href = "../TelaPagamento/index.html";
   }
 });
 
