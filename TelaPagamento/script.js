@@ -212,7 +212,7 @@ payBtn.addEventListener("click", () => {
   payBtn.classList.add("loading");
   payBtn.disabled = true;
   const originalLabel = payBtnLabel.textContent;
-  payBtnLabel.textContent = "PROCESSANDO...";
+  payBtnLabel.textContent = "Processando Pagamento";
 
   setTimeout(() => {
     payBtn.classList.remove("loading");
@@ -222,12 +222,10 @@ payBtn.addEventListener("click", () => {
   }, 1600);
 });
 
-// ============ VOLTAR ============
 document.getElementById("backBtn").addEventListener("click", () => {
   console.log("Voltar para a tela de Data & Hora");
 });
 
-// ============ INIT ============
 buildInstallments();
 renderFakeQr();
 updateMethodView();
