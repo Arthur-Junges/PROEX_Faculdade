@@ -36,7 +36,6 @@ function updateMethodView() {
   }
 }
 
-// ============ CARTÃO: MÁSCARAS E PREVIEW ============
 const cardNumberInput = document.getElementById("cardNumber");
 const cardNameInput = document.getElementById("cardName");
 const cardExpiryInput = document.getElementById("cardExpiry");
@@ -92,7 +91,7 @@ cardCvvInput.addEventListener("blur", () => {
   creditCard.style.borderColor = "#3a2f1a";
 });
 
-// ============ PARCELAS ============
+// Parcelas
 const installmentsSelect = document.getElementById("installments");
 
 function buildInstallments() {
@@ -198,7 +197,7 @@ function startPixTimer() {
   }, 1000);
 }
 
-// ============ BOTÃO PAGAR ============
+// Botão de Pagar
 payBtn.addEventListener("click", () => {
   if (state.method !== "pix") {
     if (!cardNumberInput.value.trim() || !cardNameInput.value.trim() || !cardExpiryInput.value.trim() || !cardCvvInput.value.trim()) {
