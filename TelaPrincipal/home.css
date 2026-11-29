@@ -97,6 +97,10 @@ header h2 {
     color: rgb(245, 245, 108);
 }
 
+.conteudo h2 {
+    color: white;
+}
+
 #conteudo  h3 {
     color: white;
     font-weight: lighter;
