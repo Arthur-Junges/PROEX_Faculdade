@@ -1,4 +1,4 @@
-// ============ DADOS ============
+
 const services = {
   escova:    { name: "Escova Progressiva", price: 180, time: 120 },
   coloracao: { name: "Coloração Completa", price: 150, time: 90 },
@@ -14,10 +14,10 @@ const pros = {
 const state = {
   service: null,
   pro: null,
-  date: null,   // "2026-06-22"
+  date: null,   
   time: null,
   calYear: 2026,
-  calMonth: 5,  // junho (0-indexed)
+  calMonth: 5,  
 };
 
 const monthNames = [
@@ -25,14 +25,14 @@ const monthNames = [
   "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
 ];
 
-const TODAY = new Date(2026, 5, 22); // 22 jun 2026, conforme a referência
+const TODAY = new Date(2026, 5, 22); 
 
 const timeSlotsAvailable = [
   "09:00", "10:00", "11:00", "13:00",
   "14:00", "15:00", "16:00", "17:30"
 ];
 
-// ============ ELEMENTOS ============
+
 const stepperEl = document.getElementById("stepper");
 const panels = {
   1: document.getElementById("panel-1"),
@@ -42,7 +42,6 @@ const panels = {
 
 let currentStep = 1;
 
-// ============ NAVEGAÇÃO ENTRE ETAPAS ============
 function goToStep(step) {
   currentStep = step;
   Object.entries(panels).forEach(([key, panel]) => {
@@ -64,8 +63,7 @@ function updateStepper() {
     el.classList.toggle("done", n < currentStep);
   });
 }
-
-// ============ STEP 1: SERVIÇO ============
+// parte da escolha do serviço
 const serviceCards = document.querySelectorAll("#serviceList .option-card");
 const toStep2Btn = document.getElementById("toStep2");
 
@@ -85,7 +83,7 @@ toStep2Btn.addEventListener("click", () => {
   goToStep(2);
 });
 
-// ============ STEP 2: PROFISSIONAL ============
+// parte da escolha do profissional
 const proCards = document.querySelectorAll("#proList .pro-card");
 const toStep3Btn = document.getElementById("toStep3");
 
@@ -119,7 +117,7 @@ function fillSummary3() {
   document.getElementById("sumProName3").textContent = p.name;
 }
 
-// ============ VOLTAR ============
+//Botao de voltar
 document.querySelectorAll("[data-back]").forEach((btn) => {
   btn.addEventListener("click", () => {
     goToStep(Number(btn.dataset.back));
@@ -134,14 +132,7 @@ document.getElementById("backBtn").addEventListener("click", () => {
   }
 });
 
-// IR PARA PAGAMENTO
-toPaymentBtn.addEventListener("click", () => {
-  if (state.date && state.time) {
-    window.location.href = "../TelaPagamento/index.html";
-  }
-});
-
-// ============ STEP 3: CALENDÁRIO ============
+// Reserva do dia de agendamento
 const calMonthLabel = document.getElementById("calMonthLabel");
 const calGrid = document.getElementById("calGrid");
 const prevMonthBtn = document.getElementById("prevMonth");
@@ -226,6 +217,13 @@ function renderTimeSlots() {
 function checkPaymentReady() {
   toPaymentBtn.disabled = !(state.date && state.time);
 }
+
+// ir para pagamento
+toPaymentBtn.addEventListener("click", () => {
+  if (state.date && state.time) {
+    window.location.href = "../TelaPagamento/index.html";
+  }
+});
 
 prevMonthBtn.addEventListener("click", () => {
   state.calMonth--;
