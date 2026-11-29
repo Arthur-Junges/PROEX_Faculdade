@@ -331,3 +331,8 @@ header h2 {
     }
     
 }
+#dois p.active {
+    background-color: rgb(196, 149, 31);
+    color: black;
+    border-color: rgb(196, 149, 31);
+}

@@ -12,3 +12,26 @@ document.querySelector(".logout").addEventListener("click", () => {
   localStorage.removeItem("usuario");
   window.location.href = "../TelaCadastro/login.html";
 });
+
+// filtros de estabelecimentos
+const filtros = document.querySelectorAll("#opcao p");
+const empresas = document.querySelectorAll(".empresas");
+
+filtros.forEach((filtro) => {
+  filtro.addEventListener("click", () => {
+    filtros.forEach((f) => f.classList.remove("active"));
+    filtro.classList.add("active");
+
+    const tipo = filtro.textContent.trim().toLowerCase();
+
+    empresas.forEach((empresa) => {
+      const categoria = empresa.querySelector(".categoria").textContent.toLowerCase();
+
+      let mostrar = true;
+      if (tipo === "barbearia") mostrar = categoria.includes("barbearia");
+      else if (tipo === "salão") mostrar = categoria.includes("salão");
+
+      empresa.style.display = mostrar ? "" : "none";
+    });
+  });
+});
