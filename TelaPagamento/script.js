@@ -1,11 +1,9 @@
-// ============ DADOS ============
 const TOTAL = 57.99;
 
 const state = {
   method: "credito",
 };
 
-// ============ ELEMENTOS ============
 const methodCards = document.querySelectorAll(".method-card");
 const cardSection = document.getElementById("cardSection");
 const pixSection = document.getElementById("pixSection");
@@ -14,7 +12,7 @@ const payBtn = document.getElementById("payBtn");
 const payBtnLabel = document.getElementById("payBtnLabel");
 const cardBrand = document.getElementById("cardBrand");
 
-// ============ TROCA DE MÉTODO DE PAGAMENTO ============
+// troca do método de pagamento
 methodCards.forEach((card) => {
   card.addEventListener("click", () => {
     methodCards.forEach((c) => c.classList.remove("selected"));
@@ -121,11 +119,11 @@ installmentsSelect.addEventListener("change", () => {
       : `PAGAR ${n}x DE R$ ${value.toFixed(2)}`;
 });
 
-// ============ PIX: QR CODE (gerado proceduralmente, decorativo) ============
+// qr code do pix
 function renderFakeQr() {
   const svg = document.getElementById("pixQr");
   svg.innerHTML = "";
-  const size = 21; // grid 21x21 estilo QR
+  const size = 21; 
   const cell = 100 / size;
 
   // Gera um padrão pseudo-aleatório determinístico (mesmo "QR" sempre)
@@ -159,7 +157,7 @@ function renderFakeQr() {
   }
 }
 
-// ============ PIX: COPIAR CHAVE ============
+
 const pixCopyBtn = document.getElementById("pixCopyBtn");
 const pixKey = document.getElementById("pixKey");
 
@@ -178,11 +176,11 @@ pixCopyBtn.addEventListener("click", async () => {
   }, 2000);
 });
 
-// ============ PIX: TIMER DE EXPIRAÇÃO ============
+// pix timer de expiração
 let pixInterval = null;
 
 function startPixTimer() {
-  if (pixInterval) return; // já rodando
+  if (pixInterval) return; 
   let seconds = 9 * 60 + 59;
   const timerEl = document.getElementById("pixTimer");
 
@@ -223,7 +221,7 @@ payBtn.addEventListener("click", () => {
 });
 
 document.getElementById("backBtn").addEventListener("click", () => {
-  console.log("Voltar para a tela de Data & Hora");
+  window.location.href = "../TelaAgendamento/index.html";
 });
 
 buildInstallments();
